@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Estilo Visual | José Nieto Asesoría</title>
+    
+    <!-- Tipografías de alta gama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
+
+        /* ==================== PALETAS DE COLOR ==================== */
+        
+        /* 1. AZUL MARINO DIPLOMÁTICO */
+        body.theme-navy {
+            --header-bg: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            --header-border: #c5a059;
+            --accent: #c5a059;
+            --accent-hover: #dfc288;
+            --page-bg: #f8fafc;
+            --hero-bg: radial-gradient(circle at center, #ffffff 0%, #eef2f6 100%);
+            --card-bg: #ffffff;
+            --title-color: #0b132b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --btn-bg: #0b132b;
+            --btn-text: #ffffff;
+        }
+
+        /* 2. GRAFITO ANTRACITA + ROBLE BRONCE */
+        body.theme-graphite {
+            --header-bg: linear-gradient(135deg, #121214 0%, #1f1f23 100%);
+            --header-border: #9a7b56;
+            --accent: #9a7b56;
+            --accent-hover: #b8976f;
+            --page-bg: #f4f4f5;
+            --hero-bg: radial-gradient(circle at center, #ffffff 0%, #ececee 100%);
+            --card-bg: #ffffff;
+            --title-color: #18181b;
+            --text-muted: #71717a;
+            --border-color: #e4e4e7;
+            --btn-bg: #18181b;
+            --btn-text: #fafafa;
+        }
+
+        /* 3. VERDE BOSQUE NOTARIAL */
+        body.theme-green {
+            --header-bg: linear-gradient(135deg, #0d1f18 0%, #1b382b 100%);
+            --header-border: #d4af37;
+            --accent: #d4af37;
+            --accent-hover: #e6c86e;
+            --page-bg: #faf9f6;
+            --hero-bg: radial-gradient(circle at center, #ffffff 0%, #f1efe9 100%);
+            --card-bg: #ffffff;
+            --title-color: #0d1f18;
+            --text-muted: #667069;
+            --border-color: #e5e2d9;
+            --btn-bg: #0d1f18;
+            --btn-text: #f5f3ef;
+        }
+
+        /* PANEL SUPERIOR FIJO PARA CAMBIAR COLOR */
+        .color-switcher {
+            background: #ffffff;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 2px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .color-switcher span { font-weight: 700; font-size: 0.85rem; color: #333; text-transform: uppercase; }
+        .theme-btn {
+            border: 2px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .btn-navy { background: #0b132b; border-color: #c5a059; }
+        .btn-graphite { background: #18181b; border-color: #9a7b56; }
+        .btn-green { background: #0d1f18; border-color: #d4af37; }
+        .theme-btn.active { outline: 3px solid #000; outline-offset: 2px; }
+
+        /* VISTA PREVIA DE LA WEB */
+        body { background: var(--page-bg); }
+
+        header {
+            background: var(--header-bg);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--header-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+        .brand-subtitle {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+        nav a {
+            color: #f1f5f9;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        nav a:hover { color: var(--accent); }
+
+        .hero {
+            background: var(--hero-bg);
+            padding: 4.5rem 1.5rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .badge {
+            display: inline-block;
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            color: var(--title-color);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--title-color);
+            margin-bottom: 0.8rem;
+        }
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* TARJETA FORMULARIO / EJEMPLO */
+        .container { max-width: 750px; margin: 3rem auto; padding: 0 1.5rem; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+        }
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--title-color);
+            margin-bottom: 0.5rem;
+        }
+        .card-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .input-group { flex: 1; }
+        label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--title-color); text-transform: uppercase; }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #fafafa;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 1rem;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--accent);
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="theme-navy">
+
+    <!-- BARRA SUPERIOR PARA CAMBIAR EN TIEMPO REAL -->
+    <div class="color-switcher">
+        <span>Prueba una opción:</span>
+        <button class="theme-btn btn-navy active" onclick="setTheme('theme-navy', this)">1. Azul Marino Diplomático</button>
+        <button class="theme-btn btn-graphite" onclick="setTheme('theme-graphite', this)">2. Grafito + Roble</button>
+        <button class="theme-btn btn-green" onclick="setTheme('theme-green', this)">3. Verde Bosque Notarial</button>
+    </div>
+
+    <!-- CABECERA -->
+    <header>
+        <div>
+            <div class="brand-title">JOSÉ NIETO</div>
+            <div class="brand-subtitle">ASESORÍA JURÍDICA & FISCAL</div>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <span class="badge">Rigor & Confianza</span>
+        <h1>Asesoramiento Integral</h1>
+        <p>Soluciones jurídicas y fiscales personalizadas con la máxima seriedad y cercanía profesional.</p>
+    </section>
+
+    <!-- FORMULARIO MUESTRA -->
+    <div class="container" id="contacto">
+        <div class="card">
+            <h2>Formulario de Contacto</h2>
+            <p class="card-sub">Así luciría el contenido de la web con esta paleta seleccionada.</p>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Nombre y Apellidos</label>
+                    <input type="text" placeholder="Ej: Juan Martínez">
+                </div>
+                <div class="input-group">
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="600 000 000">
+                </div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label>Correo Electrónico</label>
+                <input type="email" placeholder="correo@ejemplo.com">
+            </div>
+            <div>
+                <label>Consulta</label>
+                <textarea rows="3" placeholder="Detalle de su consulta..."></textarea>
+            </div>
+            <button class="submit-btn">Enviar Consulta</button>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(themeName, btn) {
+            document.body.className = themeName;
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

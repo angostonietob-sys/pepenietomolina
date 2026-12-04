@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Panel de Gestión | José Nieto Molina</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230c1c2e'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/></svg>">
+  <style>
+    :root {
+      --azul-marino: rgb(12, 28, 46);
+      --azul-medio: rgb(22, 44, 70);
+      --dorado: rgb(197, 160, 89);
+      --fondo: rgb(248, 250, 252);
+      --blanco: rgb(255, 255, 255);
+      --texto: rgb(30, 41, 59);
+      --texto-suave: rgb(100, 116, 139);
+      --borde: rgb(226, 232, 240);
+      --rojo: rgb(225, 29, 72);
+      --verde: rgb(16, 185, 129);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* LOGIN */
+    .login-overlay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 1.5rem;
+    }
+
+    .login-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--dorado);
+      border-radius: 8px;
+      padding: 2.2rem 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .login-card h2 {
+      color: var(--azul-marino);
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .login-card span {
+      display: block;
+      color: var(--dorado);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .login-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .login-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--azul-marino);
+    }
+
+    .login-input {
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--borde);
+      border-radius: 5px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .login-input:focus {
+      border-color: var(--azul-marino);
+    }
+
+    .btn-login {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: 1px solid var(--dorado);
+      padding: 0.75rem;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-login:hover {
+      background-color: var(--azul-medio);
+    }
+
+    .login-error {
+      color: var(--rojo);
+      font-size: 0.82rem;
+      margin-top: 0.8rem;
+      display: none;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* PANEL PRINCIPAL */
+    .admin-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      display: none;
+    }
+
+    .admin-header {
+      background: var(--azul-marino);
+      border-bottom: 3px solid var(--dorado);
+      border-radius: 8px 8px 0 0;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-header h1 {
+      color: var(--blanco);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .admin-header span {
+      display: block;
+      color: var(--dorado);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header-acciones {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: rgb(241, 245, 249);
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--dorado);
+      color: var(--blanco);
+    }
+
+    .btn-header.btn-danger:hover {
+      background: var(--rojo);
+      border-color: var(--rojo);
+      color: var(--blanco);
+    }
+
+    .secciones-nav {
+      background: rgb(241, 245, 249);
+      border-left: 1px solid var(--borde);
+      border-right: 1px solid var(--borde);
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-tab {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tab:hover {
+      background: rgb(226, 232, 240);
+    }
+
+    .btn-tab.active {
+      background: var(--azul-marino);
+      color: var(--blanco);
+      border-color: var(--azul-marino);
+    }
+
+    .badge-count {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+    }
+
+    .btn-tab.active .badge-count {
+      background: var(--dorado);
+      color: var(--azul-marino);
+      font-weight: 700;
+    }
+
+    .admin-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+    }
+
+    .seccion-titulo {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--azul-marino);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead tr {
+      background-color: rgb(241, 245, 249);
+      border-bottom: 2px solid var(--borde);
+    }
+
+    th {
+      padding: 0.8rem 1rem;
+      color: var(--azul-marino);
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--borde);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background-color: rgb(250, 250, 250);
+    }
+
+    .badge-dia {
+      background-color: rgb(219, 234, 254);
+      color: rgb(30, 64, 175);
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .badge-hora {
+      background-color: rgb(254, 243, 199);
+      color: rgb(146, 64, 14);
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .badge-respuestas {
+      background-color: rgb(236, 253, 245);
+      color: rgb(6, 95, 70);
+      padding: 0.2rem 0.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      display: inline-block;
+    }
+
+    .acciones-celda {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .btn-responder {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: 1px solid var(--dorado);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-responder:hover {
+      background-color: var(--azul-medio);
+    }
+
+    .btn-eliminar {
+      background: none;
+      border: 1px solid var(--rojo);
+      color: var(--rojo);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-eliminar:hover {
+      background: var(--rojo);
+      color: var(--blanco);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .form-blog {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 850px;
+      margin-bottom: 2.5rem;
+      background: rgb(248, 250, 252);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--azul-marino);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contador-palabras {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+    }
+
+    .contador-palabras.alerta {
+      color: var(--rojo);
+      font-weight: 700;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .form-textarea {
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .btn-publicar {
+      background-color: var(--azul-marino);
+      border: 1px solid var(--dorado);
+      color: var(--blanco);
+      padding: 0.75rem 1.6rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-publicar:hover {
+      background-color: var(--azul-medio);
+    }
+
+    /* MODALES */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(12, 28, 46, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--blanco);
+      border-radius: 8px;
+      padding: 1.8rem;
+      width: 100%;
+      max-width: 550px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-top: 4px solid var(--dorado);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      color: var(--azul-marino);
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .modal-acciones {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .btn-modal-cancel {
+      background: none;
+      border: 1px solid var(--borde);
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-modal-save {
+      background: var(--azul-marino);
+      border: 1px solid var(--dorado);
+      color: var(--blanco);
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .item-comentario-admin {
+      background: var(--azul-fondo);
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      padding: 0.8rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-overlay" id="pantalla-login">
+    <div class="login-card">
+      <h2>Acceso Restringido</h2>
+      <span>José Nieto Molina · Cartagena</span>
+      
+      <form class="login-form" onsubmit="event.preventDefault(); procesarLogin();">
+        <div class="login-group">
+          <label for="login-user">Usuario:</label>
+          <input type="text" id="login-user" class="login-input" placeholder="Introduce tu usuario" autocomplete="username" required>
+        </div>
+
+        <div class="login-group">
+          <label for="login-pass">Contraseña:</label>
+          <input type="password" id="login-pass" class="login-input" placeholder="Introduce tu contraseña" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn-login">Entrar al Panel</button>
+        <div id="login-error-msg" class="login-error">Usuario o contraseña incorrectos.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL ADMIN -->
+  <div class="admin-container" id="panel-admin">
+    <header class="admin-header">
+      <div>
+        <h1>Bandeja de Entrada y Gestión</h1>
+        <span>José Nieto Molina · Cartagena</span>
+      </div>
+      <div class="header-acciones">
+        <button class="btn-header" onclick="abrirModalPassword()">🔑 Cambiar Contraseña</button>
+        <button class="btn-header btn-danger" onclick="borrarTodo()">Limpiar Leads</button>
+        <button class="btn-header" onclick="cerrarSesion()">Cerrar Sesión ✕</button>
+      </div>
+    </header>
+
+    <nav class="secciones-nav">
+      <button class="btn-tab active" id="tab-btn-Cita" onclick="cambiarSeccion('Cita')">
+        📅 Citas Presenciales <span class="badge-count" id="count-citas">0</span>
+      </button>
+      <button class="btn-tab" id="tab-btn-Consulta" onclick="cambiarSeccion('Consulta Rápida')">
+        💬 Consultas Rápidas <span class="badge-count" id="count-consultas">0</span>
+      </button>
+      <button class="btn-tab" id="tab-btn-Blog" onclick="cambiarSeccion('Blog')">
+        📰 Gestor del Blog <span class="badge-count" id="count-blog">0</span>
+      </button>
+    </nav>
+
+    <div class="admin-card">
+      <div class="seccion-titulo">
+        <h2 id="titulo-apartado">Agenda de Citas Presenciales Solicitadas</h2>
+      </div>
+      <div id="contenedor-contenido"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CAMBIAR CONTRASEÑA -->
+  <div class="modal-backdrop" id="modal-pass">
+    <div class="modal-box">
+      <h3>Modificar Contraseña de Acceso</h3>
+      <form class="modal-form" onsubmit="event.preventDefault(); guardarNuevaPassword();">
+        <div class="login-group">
+          <label>Contraseña Actual:</label>
+          <input type="password" id="pass-actual" class="login-input" required>
+        </div>
+        <div class="login-group">
+          <label>Nueva Contraseña:</label>
+          <input type="password" id="pass-nueva" class="login-input" required minlength="4">
+        </div>
+        <div class="login-group">
+          <label>Repetir Nueva Contraseña:</label>
+          <input type="password" id="pass-repetir" class="login-input" required minlength="4">
+        </div>
+        <div class="modal-acciones">
+          <button type="button" class="btn-modal-cancel" onclick="cerrarModalPassword()">Cancelar</button>
+          <button type="submit" class="btn-modal-save">Guardar Cambio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GESTIONAR COMENTARIOS DE UN ARTÍCULO -->
+  <div class="modal-backdrop" id="modal-comentarios">
+    <div class="modal-box">
+      <h3 id="titulo-modal-comentarios">Respuestas de los lectores</h3>
+      <div id="cuerpo-modal-comentarios"></div>
+      <div class="modal-acciones">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModalComentarios()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pepe_nieto_leads';
+    const BLOG_KEY = 'pepe_nieto_articulos';
+    const AUTH_KEY = 'pepe_nieto_auth';
+    const SESSION_KEY = 'pepe_nieto_logged_in';
+    const LIMITE_PALABRAS = 5000;
+    const ASUNTO_RESPUESTA = 'RESPUESTA A CONSULTA RAPIDA REALIZADA';
+
+    const TITULO_ORIGINAL = "Panel de Gestión | José Nieto Molina";
+    const FAVICON_NORMAL = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230c1c2e'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z'/></svg>";
+    const FAVICON_ALERTA = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='5' fill='%23ffffff'/></svg>";
+
+    let seccionActiva = 'Cita';
+    let intervaloParpadeo = null;
+    let estadoParpadeo = false;
+    let ultimoTotalLeads = obtenerLeads().length;
+
+    function iniciarParpadeoPestana(totalMensajes) {
+      if (intervaloParpadeo) return;
+
+      intervaloParpadeo = setInterval(() => {
+        estadoParpadeo = !estadoParpadeo;
+        const favicon = document.getElementById('dynamic-favicon');
+
+        if (estadoParpadeo) {
+          document.title = `🔔 "${totalMensajes}" ¡Nuevo mensaje!`;
+          if (favicon) favicon.href = FAVICON_ALERTA;
+        } else {
+          document.title = `(${totalMensajes}) ${TITULO_ORIGINAL}`;
+          if (favicon) favicon.href = FAVICON_NORMAL;
+        }
+      }, 900);
+    }
+
+    function detenerParpadeoPestana() {
+      if (intervaloParpadeo) {
+        clearInterval(intervaloParpadeo);
+        intervaloParpadeo = null;
+      }
+      document.title = TITULO_ORIGINAL;
+      const favicon = document.getElementById('dynamic-favicon');
+      if (favicon) favicon.href = FAVICON_NORMAL;
+    }
+
+    window.addEventListener('focus', () => {
+      detenerParpadeoPestana();
+    });
+
+    function obtenerCredenciales() {
+      const auth = localStorage.getItem(AUTH_KEY);
+      if (!auth) {
+        const porDefecto = { user: 'pepenieto', pass: 'pepeabogado' };
+        localStorage.setItem(AUTH_KEY, JSON.stringify(porDefecto));
+        return porDefecto;
+      }
+      try {
+        const parsed = JSON.parse(auth);
+        if (parsed.user === 'admin') {
+          parsed.user = 'pepenieto';
+          parsed.pass = 'pepeabogado';
+          localStorage.setItem(AUTH_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
+      } catch (e) {
+        const porDefecto = { user: 'pepenieto', pass: 'pepeabogado' };
+        localStorage.setItem(AUTH_KEY, JSON.stringify(porDefecto));
+        return porDefecto;
+      }
+    }
+
+    function comprobarSesion() {
+      const estaLogueado = sessionStorage.getItem(SESSION_KEY) === 'true';
+      if (estaLogueado) {
+        document.getElementById('pantalla-login').style.display = 'none';
+        document.getElementById('panel-admin').style.display = 'block';
+        renderizar();
+      } else {
+        document.getElementById('pantalla-login').style.display = 'flex';
+        document.getElementById('panel-admin').style.display = 'none';
+      }
+    }
+
+    function procesarLogin() {
+      const user = document.getElementById('login-user').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const creds = obtenerCredenciales();
+      const err = document.getElementById('login-error-msg');
+
+      if (user === creds.user && pass === creds.pass) {
+        err.style.display = 'none';
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        comprobarSesion();
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function cerrarSesion() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('login-pass').value = '';
+      comprobarSesion();
+    }
+
+    function abrirModalPassword() {
+      document.getElementById('pass-actual').value = '';
+      document.getElementById('pass-nueva').value = '';
+      document.getElementById('pass-repetir').value = '';
+      document.getElementById('modal-pass').classList.add('open');
+    }
+
+    function cerrarModalPassword() {
+      document.getElementById('modal-pass').classList.remove('open');
+    }
+
+    function guardarNuevaPassword() {
+      const actual = document.getElementById('pass-actual').value;
+      const nueva = document.getElementById('pass-nueva').value;
+      const repetir = document.getElementById('pass-repetir').value;
+      const creds = obtenerCredenciales();
+
+      if (actual !== creds.pass) {
+        alert('La contraseña actual no es correcta.');
+        return;
+      }
+
+      if (nueva !== repetir) {
+        alert('Las contraseñas nuevas no coinciden.');
+        return;
+      }
+
+      if (nueva.length < 4) {
+        alert('La nueva contraseña debe tener un mínimo de 4 caracteres.');
+        return;
+      }
+
+      creds.pass = nueva;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(creds));
+      alert('✓ Contraseña actualizada correctamente.');
+      cerrarModalPassword();
+    }
+
+    function cambiarSeccion(seccion) {
+      seccionActiva = seccion;
+      
+      document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+      if (seccion === 'Cita') document.getElementById('tab-btn-Cita').classList.add('active');
+      if (seccion === 'Consulta Rápida') document.getElementById('tab-btn-Consulta').classList.add('active');
+      if (seccion === 'Blog') document.getElementById('tab-btn-Blog').classList.add('active');
+
+      const titulos = {
+        'Cita': 'Agenda de Citas Presenciales Solicitadas',
+        'Consulta Rápida': 'Bandeja de Consultas Tributarias Rápidas',
+        'Blog': 'Publicar y Administrar Artículos del Blog'
+      };
+      document.getElementById('titulo-apartado').textContent = titulos[seccion];
+
+      renderizar();
+    }
+
+    function obtenerLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function obtenerArticulos() {
+      try {
+        return JSON.parse(localStorage.getItem(BLOG_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function contarPalabras(texto) {
+      if (!texto || !texto.trim()) return 0;
+      return texto.trim().split(/\s+/).length;
+    }
+
+    function actualizarContadores() {
+      const todos = obtenerLeads();
+      const citas = todos.filter(l => l.tipo === 'Cita');
+      const consultas = todos.filter(l => l.tipo === 'Consulta Rápida');
+      const articulos = obtenerArticulos();
+
+      document.getElementById('count-citas').textContent = citas.length;
+      document.getElementById('count-consultas').textContent = consultas.length;
+      document.getElementById('count-blog').textContent = articulos.length;
+
+      if (todos.length > ultimoTotalLeads) {
+        iniciarParpadeoPestana(todos.length);
+      }
+      ultimoTotalLeads = todos.length;
+    }
+
+    // RESPONDE DIRECTAMENTE AL CORREO DEL CLIENTE
+    function responderConsulta(clienteNombre, clienteEmail, motivoConsulta) {
+      const destinatario = clienteEmail || '';
+      const asunto = encodeURIComponent(ASUNTO_RESPUESTA);
+
+      const cuerpoMensaje = encodeURIComponent(
+`Estimado/a ${clienteNombre || 'Cliente'},
+
+En respuesta a la consulta fiscal remitida a través del despacho de José Nieto Molina:
+
+Motivo de su consulta:
+"${motivoConsulta || 'Consulta tributaria'}"
+
+Respuesta del despacho:
+[Escriba aquí la respuesta profesional...]
+
+Atentamente,
+Despacho Profesional José Nieto Molina
+Asesor Fiscal y Contable (AEDAF)
+Cartagena`
+      );
+
+      const urlGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(destinatario)}&su=${asunto}&body=${cuerpoMensaje}`;
+      window.open(urlGmail, '_blank');
+    }
+
+    function renderizar() {
+      actualizarContadores();
+      const contenedor = document.getElementById('contenedor-contenido');
+
+      if (seccionActiva === 'Cita' || seccionActiva === 'Consulta Rápida') {
+        const todos = obtenerLeads();
+        const filtrados = todos.filter(l => l.tipo === seccionActiva);
+
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = `<div class="empty-state">No hay solicitudes registradas en este apartado.</div>`;
+          return;
+        }
+
+        let html = '';
+        if (seccionActiva === 'Cita') {
+          html = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha Solicitud</th>
+                  <th>Nombre del Cliente</th>
+                  <th>Teléfono</th>
+                  <th>Email</th>
+                  <th>Día Elegido</th>
+                  <th>Hora Elegida</th>
+                  <th style="text-align: right;">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          filtrados.forEach(item => {
+            html += `
+              <tr>
+                <td style="white-space: nowrap; color: var(--texto-suave); font-size: 0.8rem;">${escapeHtml(item.fecha || '-')}</td>
+                <td><strong>${escapeHtml(item.nombre || '-')}</strong></td>
+                <td><a href="tel:${escapeHtml(item.telefono || '')}" style="color: var(--azul-marino); text-decoration: none; font-weight: 600;">${escapeHtml(item.telefono || '-')}</a></td>
+                <td>${escapeHtml(item.emailCliente || '-')}</td>
+                <td><span class="badge-dia">${escapeHtml(item.diaSemana || item.detalle || '-')}</span></td>
+                <td><span class="badge-hora">${escapeHtml(item.horaCita || '-')}</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-eliminar" onclick="eliminarLead('${item.id}')">Eliminar</button>
+                </td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table>`;
+        } else {
+          html = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Nombre</th>
+                  <th>Teléfono</th>
+                  <th>Email</th>
+                  <th>Motivo de la Consulta Fiscal</th>
+                  <th style="text-align: right;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          filtrados.forEach(item => {
+            const nombreSeguro = (item.nombre || '').replace(/'/g, "\\'");
+            const emailSeguro = (item.emailCliente || '').replace(/'/g, "\\'");
+            const detalleSeguro = (item.detalle || item.consulta || '').replace(/'/g, "\\'");
+
+            html += `
+              <tr>
+                <td style="white-space: nowrap; color: var(--texto-suave); font-size: 0.8rem;">${escapeHtml(item.fecha || '-')}</td>
+                <td><strong>${escapeHtml(item.nombre || '-')}</strong></td>
+                <td><a href="tel:${escapeHtml(item.telefono || '')}" style="color: var(--azul-marino); text-decoration: none; font-weight: 600;">${escapeHtml(item.telefono || '-')}</a></td>
+                <td>${escapeHtml(item.emailCliente || '-')}</td>
+                <td>${escapeHtml(item.detalle || item.consulta || '-')}</td>
+                <td>
+                  <div class="acciones-celda">
+                    <button class="btn-responder" onclick="responderConsulta('${nombreSeguro}', '${emailSeguro}', '${detalleSeguro}')" title="Responder vía Gmail al cliente">
+                      ✉️ Responder
+                    </button>
+                    <button class="btn-eliminar" onclick="eliminarLead('${item.id}')" title="Eliminar registro">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table>`;
+        }
+        contenedor.innerHTML = html;
+      }
+      else if (seccionActiva === 'Blog') {
+        const articulos = obtenerArticulos();
+        let articulosHtml = '';
+
+        if (articulos.length === 0) {
+          articulosHtml = `<div class="empty-state">Aún no hay artículos publicados en el blog.</div>`;
+        } else {
+          articulosHtml = `
+            <h3 style="margin: 1.5rem 0 0.8rem 0; font-size: 1rem; color: var(--azul-marino);">Artículos Publicados (${articulos.length})</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Categoría</th>
+                  <th>Título</th>
+                  <th>Palabras</th>
+                  <th>Respuestas</th>
+                  <th style="text-align: right;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          articulos.forEach(art => {
+            const numPalabras = contarPalabras(art.contenido);
+            const totalResp = (art.comentarios || []).length;
+            articulosHtml += `
+              <tr>
+                <td style="white-space: nowrap; color: var(--texto-suave); font-size: 0.8rem;">${escapeHtml(art.fecha)}</td>
+                <td><span class="badge-dia">${escapeHtml(art.categoria)}</span></td>
+                <td><strong>${escapeHtml(art.titulo)}</strong></td>
+                <td style="color: var(--texto-suave); font-size: 0.8rem;">${numPalabras} palabras</td>
+                <td><span class="badge-respuestas">💬 ${totalResp}</span></td>
+                <td style="text-align: right;">
+                  <div class="acciones-celda">
+                    <button class="btn-responder" onclick="verComentariosArticulo('${art.id}')" title="Ver y gestionar respuestas de este post">
+                      Ver Respuestas
+                    </button>
+                    <button class="btn-eliminar" onclick="eliminarArticulo('${art.id}')">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          });
+          articulosHtml += `</tbody></table>`;
+        }
+
+        contenedor.innerHTML = `
+          <div class="form-blog">
+            <h3 style="font-size: 1rem; color: var(--azul-marino);">Redactar y Publicar en la Web</h3>
+            
+            <div class="form-group">
+              <label>Título de la publicación:</label>
+              <input type="text" id="blog-titulo" class="form-input" placeholder="Ej: Guía de deducciones fiscales para autónomos en 2026">
+            </div>
+
+            <div class="form-group">
+              <label>Categoría / Temática:</label>
+              <select id="blog-categoria" class="form-select">
+                <option value="Fiscalidad Autónomos">Fiscalidad Autónomos</option>
+                <option value="Empresas y Sociedades">Empresas y Sociedades</option>
+                <option value="Novedades Tributarias">Novedades Tributarias</option>
+                <option value="Declaración de Renta">Declaración de Renta</option>
+                <option value="Avisos del Despacho">Avisos del Despacho</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <span>Texto del Artículo:</span>
+                <span id="contador-indicador" class="contador-palabras">0 / ${LIMITE_PALABRAS} palabras</span>
+              </label>
+              <textarea id="blog-contenido" class="form-textarea" placeholder="Escribe lo que quieras (hasta 5.000 palabras)..." oninput="actualizarContadorTiempoReal(this)"></textarea>
+            </div>
+
+            <button class="btn-publicar" onclick="publicarArticulo()">Publicar Artículo en la Web</button>
+          </div>
+
+          ${articulosHtml}
+        `;
+      }
+    }
+
+    function actualizarContadorTiempoReal(textarea) {
+      const palabras = contarPalabras(textarea.value);
+      const indicador = document.getElementById('contador-indicador');
+      if (indicador) {
+        indicador.textContent = `${palabras} / ${LIMITE_PALABRAS} palabras`;
+        if (palabras > LIMITE_PALABRAS) {
+          indicador.classList.add('alerta');
+        } else {
+          indicador.classList.remove('alerta');
+        }
+      }
+    }
+
+    function publicarArticulo() {
+      const inputTitulo = document.getElementById('blog-titulo');
+      const selectCat = document.getElementById('blog-categoria');
+      const textareaContenido = document.getElementById('blog-contenido');
+
+      const titulo = inputTitulo.value.trim();
+      const categoria = selectCat.value;
+      const contenido = textareaContenido.value.trim();
+
+      if (!titulo || !contenido) {
+        alert('Por favor, indica un título y escribe el contenido del artículo.');
+        return;
+      }
+
+      const numPalabras = contarPalabras(contenido);
+      if (numPalabras > LIMITE_PALABRAS) {
+        alert(`El artículo supera el límite permitido (${numPalabras} de ${LIMITE_PALABRAS} palabras).`);
+        return;
+      }
+
+      const nuevoArticulo = {
+        id: Date.now().toString(),
+        titulo: titulo,
+        categoria: categoria,
+        contenido: contenido,
+        comentarios: [],
+        fecha: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
+      };
+
+      const articulos = obtenerArticulos();
+      articulos.unshift(nuevoArticulo);
+      localStorage.setItem(BLOG_KEY, JSON.stringify(articulos));
+
+      seccionActiva = 'Blog';
+      renderizar();
+
+      alert('✓ ¡Artículo publicado con éxito! Ya está disponible en la web.');
+    }
+
+    function eliminarArticulo(id) {
+      if (confirm('¿Eliminar este artículo del blog? Ya no se verá en la web.')) {
+        let articulos = obtenerArticulos();
+        articulos = articulos.filter(a => a.id !== id);
+        localStorage.setItem(BLOG_KEY, JSON.stringify(articulos));
+        renderizar();
+      }
+    }
+
+    function verComentariosArticulo(artId) {
+      const articulos = obtenerArticulos();
+      const art = articulos.find(a => a.id === artId);
+      if (!art) return;
+
+      const comentarios = art.comentarios || [];
+      const tituloModal = document.getElementById('titulo-modal-comentarios');
+      const cuerpoModal = document.getElementById('cuerpo-modal-comentarios');
+
+      tituloModal.textContent = `Respuestas en: "${art.titulo}"`;
+
+      if (comentarios.length === 0) {
+        cuerpoModal.innerHTML = `<p style="color:var(--texto-suave); font-size:0.9rem; margin-top:1rem;">Este artículo todavía no tiene comentarios.</p>`;
+      } else {
+        let listHtml = '<div style="margin-top:1rem; display:flex; flex-direction:column; gap:0.6rem;">';
+        comentarios.forEach(c => {
+          listHtml += `
+            <div class="item-comentario-admin">
+              <div>
+                <div style="font-size:0.8rem; color:var(--texto-suave); margin-bottom:0.2rem;">
+                  <strong>👤 ${escapeHtml(c.autor)}</strong> · ${escapeHtml(c.fecha)}
+                </div>
+                <div style="font-size:0.86rem; color:var(--texto);">${escapeHtml(c.texto)}</div>
+              </div>
+              <button class="btn-eliminar" onclick="eliminarComentario('${art.id}', '${c.id}')" title="Borrar este comentario">
+                ✕
+              </button>
+            </div>
+          `;
+        });
+        listHtml += '</div>';
+        cuerpoModal.innerHTML = listHtml;
+      }
+
+      document.getElementById('modal-comentarios').classList.add('open');
+    }
+
+    function cerrarModalComentarios() {
+      document.getElementById('modal-comentarios').classList.remove('open');
+    }
+
+    function eliminarComentario(artId, comId) {
+      if (!confirm('¿Eliminar este comentario del artículo?')) return;
+
+      let articulos = obtenerArticulos();
+      const art = articulos.find(a => a.id === artId);
+      if (!art) return;
+
+      art.comentarios = (art.comentarios || []).filter(c => c.id !== comId);
+      localStorage.setItem(BLOG_KEY, JSON.stringify(articulos));
+
+      verComentariosArticulo(artId);
+      renderizar();
+    }
+
+    function eliminarLead(id) {
+      if (confirm('¿Desea eliminar este registro?')) {
+        let leads = obtenerLeads();
+        leads = leads.filter(l => l.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+        renderizar();
+      }
+    }
+
+    function borrarTodo() {
+      if (confirm('¿Desea vaciar todo el historial de citas y consultas?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderizar();
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY) {
+        const nuevosLeads = obtenerLeads();
+        if (nuevosLeads.length > ultimoTotalLeads) {
+          iniciarParpadeoPestana(nuevosLeads.length);
+        }
+        renderizar();
+      }
+      if (e.key === BLOG_KEY) {
+        renderizar();
+      }
+    });
+
+    comprobarSesion();
+  </script>
+</body>
+</html>

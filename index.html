@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>José Nieto Molina | Asesoría Fiscal y Contable - Cartagena</title>
+
+  <script>
+    const STORAGE_KEY = 'pepe_nieto_leads';
+    const BLOG_KEY = 'pepe_nieto_articulos';
+
+    function showView(viewName) {
+      document.querySelectorAll('.view-section').forEach(function (sec) {
+        sec.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.classList.remove('active');
+      });
+
+      const target = document.querySelector('.view-' + viewName);
+      if (target) target.classList.add('active');
+
+      const buttons = document.querySelectorAll('.nav-btn');
+      if (viewName === 'inicio' && buttons[0]) buttons[0].classList.add('active');
+      if (viewName === 'servicios' && buttons[1]) buttons[1].classList.add('active');
+      if (viewName === 'contacto' && buttons[2]) buttons[2].classList.add('active');
+      if (viewName === 'blog') {
+        if (buttons[3]) buttons[3].classList.add('active');
+        if (typeof cargarArticulosWeb === 'function') {
+          cargarArticulosWeb();
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+  <style>
+    :root {
+      --azul-marino: rgb(12, 28, 46);
+      --azul-medio: rgb(22, 44, 70);
+      --azul-fondo: rgb(241, 245, 249);
+      --dorado: rgb(197, 160, 89);
+      --texto: rgb(30, 41, 59);
+      --texto-suave: rgb(100, 116, 139);
+      --blanco: rgb(255, 255, 255);
+      --borde: rgb(226, 232, 240);
+      --verde-whatsapp: #16a34a;
+      --verde-whatsapp-hover: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: rgb(248, 250, 252);
+      color: var(--texto);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--azul-marino);
+      border-bottom: 2px solid var(--dorado);
+      color: var(--blanco);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: var(--blanco);
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--dorado);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: rgb(203, 213, 225);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.5rem 0.8rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--blanco);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    main {
+      flex: 1;
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .perfil-hero {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .perfil-foto {
+      width: 130px;
+      height: 130px;
+      min-width: 130px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--dorado);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .perfil-info h2 {
+      font-size: 1.5rem;
+      color: var(--azul-marino);
+      margin-bottom: 0.4rem;
+    }
+
+    .perfil-info p {
+      font-size: 1rem;
+      color: var(--texto-suave);
+      margin-bottom: 0.8rem;
+    }
+
+    .perfil-detalles {
+      font-size: 0.9rem;
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .servicio-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--azul-marino);
+      padding: 1.8rem;
+      border-radius: 6px;
+    }
+
+    .servicio-card h3 {
+      color: var(--azul-marino);
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .servicio-card p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .contacto-panel {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .datos-lista {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .datos-lista a {
+      color: var(--azul-marino);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .blog-header {
+      margin-bottom: 2rem;
+    }
+
+    .blog-header h2 {
+      color: var(--azul-marino);
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .blog-header p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .articulos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .articulo-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--dorado);
+      padding: 2rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .articulo-meta {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .articulo-cat {
+      background-color: rgba(12, 28, 46, 0.08);
+      color: var(--azul-marino);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .articulo-fecha {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+    }
+
+    .articulo-titulo {
+      font-size: 1.35rem;
+      color: var(--azul-marino);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .articulo-texto {
+      color: var(--texto);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .articulo-cuerpo {
+      position: relative;
+    }
+
+    .articulo-cuerpo.colapsado {
+      max-height: 65px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
+      mask-image: linear-gradient(180deg, #000 50%, transparent);
+    }
+
+    .btn-toggle-blog {
+      margin-top: 0.6rem;
+      background: none;
+      border: 1px solid var(--dorado);
+      color: var(--azul-marino);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-toggle-blog:hover {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+    }
+
+    .seccion-respuestas {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--borde);
+    }
+
+    .titulo-respuestas {
+      font-size: 0.92rem;
+      color: var(--azul-marino);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .lista-comentarios {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .item-comentario {
+      background: var(--azul-fondo);
+      border-left: 3px solid var(--azul-medio);
+      padding: 0.65rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.86rem;
+    }
+
+    .cabecera-comentario {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--texto-suave);
+    }
+
+    .cabecera-comentario strong {
+      color: var(--azul-marino);
+      font-size: 0.82rem;
+    }
+
+    .texto-comentario {
+      color: var(--texto);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .comentarios-adicionales {
+      display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .comentarios-adicionales.abierto {
+      display: flex;
+    }
+
+    .btn-ver-mas-comentarios {
+      background: none;
+      border: 1px dashed var(--dorado);
+      color: var(--azul-marino);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ver-mas-comentarios:hover {
+      background-color: var(--azul-fondo);
+      border-style: solid;
+    }
+
+    .btn-abrir-formulario-comentario {
+      background: none;
+      border: none;
+      color: var(--azul-medio);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0;
+      margin-top: 0.4rem;
+      transition: color 0.2s ease;
+    }
+
+    .btn-abrir-formulario-comentario:hover {
+      color: var(--azul-marino);
+      text-decoration: underline;
+    }
+
+    .form-comentario-discreto {
+      display: none;
+      background: rgb(248, 250, 252);
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 0.9rem;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+    }
+
+    .form-comentario-discreto.visible {
+      display: flex;
+    }
+
+    .input-comentario-discreto,
+    .textarea-comentario-discreto {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      outline: none;
+      font-family: inherit;
+      background-color: var(--blanco);
+    }
+
+    .input-comentario-discreto:focus,
+    .textarea-comentario-discreto:focus {
+      border-color: var(--azul-marino);
+    }
+
+    .textarea-comentario-discreto {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .acciones-form-discreto {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn-cancelar-discreto {
+      background: none;
+      border: none;
+      color: var(--texto-suave);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .btn-cancelar-discreto:hover {
+      color: var(--texto);
+    }
+
+    .btn-enviar-discreto {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: 1px solid var(--dorado);
+      padding: 0.4rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-enviar-discreto:hover {
+      background-color: var(--azul-medio);
+    }
+
+    .blog-vacio {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      padding: 3rem 2rem;
+      border-radius: 8px;
+      text-align: center;
+      color: var(--texto-suave);
+    }
+
+    footer {
+      background-color: var(--azul-marino);
+      color: rgb(148, 163, 184);
+      padding: 2rem;
+      border-top: 3px solid var(--dorado);
+      font-size: 0.88rem;
+    }
+
+    .footer-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-col h4 {
+      color: var(--blanco);
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a {
+      color: rgb(203, 213, 225);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      max-width: 900px;
+      margin: 1.5rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .chatbot-bubble {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 55px;
+      height: 55px;
+      background-color: var(--azul-marino);
+      border: 2px solid var(--dorado);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    .chatbot-bubble svg {
+      fill: var(--blanco);
+      width: 24px;
+      height: 24px;
+    }
+
+    .chatbot-globo-info {
+      position: fixed;
+      bottom: 30px;
+      right: 90px;
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: 1px solid var(--dorado);
+      border-radius: 20px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      z-index: 998;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      width: 360px;
+      max-width: calc(100vw - 30px);
+      height: 510px;
+      background: var(--blanco);
+      border-radius: 8px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      border: 1px solid var(--borde);
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--dorado);
+    }
+
+    .chat-header h5 {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .chat-header button {
+      background: none;
+      border: none;
+      color: rgb(203, 213, 225);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      background: rgb(251, 252, 254);
+    }
+
+    .msg {
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      max-width: 88%;
+    }
+
+    .msg-bot {
+      background-color: var(--azul-fondo);
+      color: var(--texto);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      align-self: flex-end;
+    }
+
+    .chat-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn-opcion {
+      background: var(--blanco);
+      border: 1px solid var(--dorado);
+      color: var(--azul-marino);
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-opcion:hover {
+      background-color: rgb(241, 245, 249);
+    }
+
+    .selector-cita {
+      background: var(--blanco);
+      border: 1px solid var(--dorado);
+      border-radius: 6px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .selector-cita label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--azul-marino);
+    }
+
+    .selector-cita select {
+      padding: 0.5rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--texto);
+      background-color: rgb(248, 250, 252);
+    }
+
+    .btn-confirmar-cita {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: none;
+      padding: 0.65rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    .btn-confirmar-cita:hover {
+      background-color: var(--azul-medio);
+    }
+
+    .btn-recordatorio-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--verde-whatsapp);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 0.6rem;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-recordatorio-wa:hover {
+      background-color: var(--verde-whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-recordatorio-wa svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .chat-footer {
+      padding: 0.5rem;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      gap: 0.4rem;
+      background: var(--blanco);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .chat-send-btn {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      border: none;
+      padding: 0.5rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 650px) {
+      .perfil-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .servicios-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .chatbot-globo-info {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>José Nieto Molina</h1>
+      <span>Asesor Fiscal · Miembro AEDAF</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="showView('inicio')">Inicio</button>
+      <button class="nav-btn" onclick="showView('servicios')">Servicios</button>
+      <button class="nav-btn" onclick="showView('contacto')">Contacto</button>
+      <button class="nav-btn" onclick="showView('blog')">Blog</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view-section view-inicio active">
+      <div class="perfil-hero">
+        <img src="pepenietofoto.png" alt="José Nieto Molina" class="perfil-foto" onerror="this.style.display='none'">
+        <div class="perfil-info">
+          <h2>José Nieto Molina</h2>
+          <p>Despacho profesional de asesoría fiscal y tributaria en Cartagena.</p>
+          <div class="perfil-detalles">
+            Atención personalizada y defensa técnica respaldada por la Asociación Española de Asesores Fiscales (AEDAF).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section view-servicios">
+      <h2 style="color: var(--azul-marino); margin-bottom: 0.5rem;">Actividad Principal</h2>
+      <p style="color: var(--texto-suave);">Servicios profesionales directos del despacho:</p>
+
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <h3>Asesoría Fiscal y Contable</h3>
+          <p>Supervisión continua, contabilidad y cumplimiento tributario riguroso para empresas, autónomos y
+            particulares.</p>
+        </div>
+        <div class="servicio-card">
+          <h3>Gestión de Herencias</h3>
+          <p>Tramitación integral de sucesiones, liquidación del impuesto de sucesiones y donaciones, y asesoramiento de
+            legados mediante atención directa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section view-contacto">
+      <div class="contacto-panel">
+        <h2 style="color: var(--azul-marino); margin-bottom: 0.5rem;">Contacto y Despacho</h2>
+        <p style="color: var(--texto-suave);">Atención presencial en Cartagena previa cita.</p>
+
+        <div class="datos-lista">
+          <p>📍 <strong>Dirección:</strong> Calle de la Seña, n.º 2, Entresuelo, 30201 Cartagena</p>
+          <p>📞 <strong>Teléfono Fijo:</strong> <a href="tel:968505126">968 50 51 26</a></p>
+          <p>📱 <strong>Móvil Despacho:</strong> <a href="tel:+34630239988">+34 630 23 99 88</a></p>
+          <p>✉️ <strong>Correo Oficial:</strong> <a
+              href="mailto:josenietomolina@gmail.com">josenietomolina@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section view-blog">
+      <div class="blog-header">
+        <h2>Blog y Actualidad Tributaria</h2>
+        <p>Notas, análisis y novedades fiscales redactadas por el despacho.</p>
+      </div>
+      <div id="contenedor-articulos" class="articulos-lista"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-col">
+        <h4>José Nieto Molina</h4>
+        <p>Asesor Fiscal y Contable (AEDAF)</p>
+        <p>Cartagena, Región de Murcia</p>
+      </div>
+      <div class="footer-col">
+        <h4>Atención Directa</h4>
+        <p>Fijo: <a href="tel:968505126">968 50 51 26</a></p>
+        <p>Móvil: <a href="tel:+34630239988">+34 630 23 99 88</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Ubicación</h4>
+        <p>C/ de la Seña, 2, Entresuelo</p>
+        <p>30201 Cartagena</p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 José Nieto Molina. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <div class="chatbot-globo-info" id="globo-info-chat">
+    💬 Cita o consulta directa
+  </div>
+
+  <div class="chatbot-bubble" onclick="toggleChat()" title="Contactar con el despacho">
+    <svg viewBox="0 0 24 24">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z" />
+    </svg>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-header">
+      <h5>Atención Despacho</h5>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body-area">
+      <div class="msg msg-bot">
+        Hola. Bienvenido al despacho de José Nieto Molina. ¿En qué podemos ayudarle?
+      </div>
+      <div class="chat-opciones" id="bloque-opciones-inicial">
+        <button class="btn-opcion" onclick="elegirTipo('Cita')">📅 Concertar Cita Presencial</button>
+        <button class="btn-opcion" onclick="elegirTipo('Consulta Rápida')">💬 Realizar Consulta Rápida</button>
+      </div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" class="chat-input" id="chat-input-field" placeholder="Seleccione una opción arriba..." disabled
+        onkeydown="if(event.key==='Enter') chatSend()">
+      <button class="chat-send-btn" onclick="chatSend()">→</button>
+    </div>
+  </div>
+
+  <script>
+    function cargarArticulosWeb() {
+      const contenedor = document.getElementById('contenedor-articulos');
+      if (!contenedor) return;
+
+      let articulos = [];
+      try {
+        articulos = JSON.parse(localStorage.getItem(BLOG_KEY) || '[]');
+      } catch (e) {
+        articulos = [];
+      }
+
+      if (!Array.isArray(articulos) || articulos.length === 0) {
+        contenedor.innerHTML = '<div class="blog-vacio"><h3 style="color:var(--azul-marino); margin-bottom:0.5rem;">Próximas Publicaciones</h3><p>El despacho está preparando nuevas notas y análisis tributarios. Vuelva a consultar en unos días.</p></div>';
+        return;
+      }
+
+      let html = '';
+      articulos.forEach(function (art, index) {
+        const contenido = (art.contenido || '').trim();
+        const palabras = contenido ? contenido.split(/\s+/).length : 0;
+        const saltos = (contenido.match(/\n/g) || []).length;
+        const esLargo = palabras > 18 || saltos >= 2;
+        const comentarios = Array.isArray(art.comentarios) ? art.comentarios : [];
+
+        let listaComentariosHtml = '';
+        if (comentarios.length === 0) {
+          listaComentariosHtml = '<p style="font-size:0.8rem; color:var(--texto-suave); font-style:italic;">No hay comentarios todavía.</p>';
+        } else {
+          const primerCom = comentarios[0];
+          listaComentariosHtml += '<div class="item-comentario"><div class="cabecera-comentario"><strong>👤 ' + escapeHtml(primerCom.autor || 'Usuario') + '</strong><span>' + escapeHtml(primerCom.fecha || '') + '</span></div><div class="texto-comentario">' + escapeHtml(primerCom.texto || '') + '</div></div>';
+
+          if (comentarios.length > 1) {
+            const restantes = comentarios.slice(1);
+            let restantesHtml = '';
+            restantes.forEach(function (c) {
+              restantesHtml += '<div class="item-comentario"><div class="cabecera-comentario"><strong>👤 ' + escapeHtml(c.autor || 'Usuario') + '</strong><span>' + escapeHtml(c.fecha || '') + '</span></div><div class="texto-comentario">' + escapeHtml(c.texto || '') + '</div></div>';
+            });
+
+            listaComentariosHtml += '<div class="comentarios-adicionales" id="comentarios-extra-' + art.id + '">' + restantesHtml + '</div><button class="btn-ver-mas-comentarios" onclick="toggleComentariosExtra(\'' + art.id + '\', this, ' + restantes.length + ')">+ Ver más comentarios (' + restantes.length + ') ▼</button>';
+          }
+        }
+
+        html += '<article class="articulo-card">' +
+          '<div class="articulo-meta"><span class="articulo-cat">' + escapeHtml(art.categoria || 'General') + '</span><span class="articulo-fecha">Publicado el ' + escapeHtml(art.fecha || '') + '</span></div>' +
+          '<h3 class="articulo-titulo">' + escapeHtml(art.titulo || '') + '</h3>' +
+          '<div class="articulo-cuerpo ' + (esLargo ? 'colapsado' : '') + '" id="cuerpo-blog-' + index + '"><div class="articulo-texto">' + escapeHtml(contenido) + '</div></div>' +
+          (esLargo ? '<button class="btn-toggle-blog" onclick="toggleArticulo(' + index + ', this)"><span>Seguir leyendo</span> ▼</button>' : '') +
+          '<section class="seccion-respuestas">' +
+          '<div class="titulo-respuestas">💬 Respuestas y Comentarios (' + comentarios.length + ')</div>' +
+          '<div class="lista-comentarios" id="lista-com-' + art.id + '">' + listaComentariosHtml + '</div>' +
+          '<button class="btn-abrir-formulario-comentario" id="btn-abrir-form-' + art.id + '" onclick="toggleFormularioComentario(\'' + art.id + '\', true)">✍️ Responder o dejar una duda</button>' +
+          '<form class="form-comentario-discreto" id="form-com-' + art.id + '" onsubmit="event.preventDefault(); agregarComentario(\'' + art.id + '\', ' + index + ');">' +
+          '<input type="text" id="nombre-com-' + art.id + '" class="input-comentario-discreto" placeholder="Su nombre (obligatorio)" required>' +
+          '<textarea id="texto-com-' + art.id + '" class="textarea-comentario-discreto" placeholder="Escriba su comentario o duda..." required></textarea>' +
+          '<div class="acciones-form-discreto">' +
+          '<button type="button" class="btn-cancelar-discreto" onclick="toggleFormularioComentario(\'' + art.id + '\', false)">Cancelar</button>' +
+          '<button type="submit" class="btn-enviar-discreto">Publicar</button>' +
+          '</div>' +
+          '</form>' +
+          '</section>' +
+          '</article>';
+      });
+
+      contenedor.innerHTML = html;
+    }
+
+    function toggleArticulo(index, btn) {
+      const cuerpo = document.getElementById('cuerpo-blog-' + index);
+      if (!cuerpo) return;
+      const colapsado = cuerpo.classList.toggle('colapsado');
+      btn.innerHTML = colapsado ? '<span>Seguir leyendo</span> ▼' : '<span>Cerrar lectura</span> ▲';
+    }
+
+    function toggleComentariosExtra(artId, btn, totalRestantes) {
+      const bloque = document.getElementById('comentarios-extra-' + artId);
+      if (!bloque) return;
+
+      const abierto = bloque.classList.toggle('abierto');
+      if (abierto) {
+        btn.innerHTML = 'Ocultar comentarios adicionales ▲';
+      } else {
+        btn.innerHTML = '+ Ver más comentarios (' + totalRestantes + ') ▼';
+      }
+    }
+
+    function toggleFormularioComentario(artId, mostrar) {
+      const form = document.getElementById('form-com-' + artId);
+      const btn = document.getElementById('btn-abrir-form-' + artId);
+      if (!form || !btn) return;
+
+      if (mostrar) {
+        form.classList.add('visible');
+        btn.style.display = 'none';
+        const input = document.getElementById('nombre-com-' + artId);
+        if (input) input.focus();
+      } else {
+        form.classList.remove('visible');
+        btn.style.display = 'inline-flex';
+      }
+    }
+
+    function agregarComentario(articuloId, index) {
+      const inputNombre = document.getElementById('nombre-com-' + articuloId);
+      const inputText = document.getElementById('texto-com-' + articuloId);
+      if (!inputNombre || !inputText) return;
+
+      const autor = inputNombre.value.trim();
+      const texto = inputText.value.trim();
+      if (!autor || !texto) return;
+
+      let articulos = [];
+      try {
+        articulos = JSON.parse(localStorage.getItem(BLOG_KEY) || '[]');
+      } catch (e) {
+        articulos = [];
+      }
+
+      const art = articulos.find(function (a) { return a.id === articuloId; });
+      if (!art) return;
+
+      if (!Array.isArray(art.comentarios)) art.comentarios = [];
+      art.comentarios.push({
+        id: Date.now().toString(),
+        autor: autor,
+        texto: texto,
+        fecha: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+
+      localStorage.setItem(BLOG_KEY, JSON.stringify(articulos));
+      inputNombre.value = '';
+      inputText.value = '';
+      cargarArticulosWeb();
+    }
+
+    let step = 0;
+    let lead = {
+      id: '',
+      tipo: '',
+      nombre: '',
+      telefono: '',
+      emailCliente: '',
+      diaSemana: '',
+      horaCita: '',
+      detalle: '',
+      fecha: ''
+    };
+
+    function toggleChat() {
+      const chatWin = document.querySelector('.chat-window');
+      if (!chatWin) return;
+      chatWin.classList.toggle('open');
+      const globo = document.getElementById('globo-info-chat');
+      if (globo) globo.style.display = chatWin.classList.contains('open') ? 'none' : 'block';
+    }
+
+    function addChatMsg(text, isUser) {
+      const box = document.getElementById('chat-body-area');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = isUser ? 'msg msg-user' : 'msg msg-bot';
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function elegirTipo(tipoSeleccionado) {
+      lead.tipo = tipoSeleccionado;
+      const bloque = document.getElementById('bloque-opciones-inicial');
+      if (bloque) bloque.style.display = 'none';
+
+      const texto = (tipoSeleccionado === 'Cita') ? "Concertar Cita Presencial" : "Realizar Consulta Rápida";
+      addChatMsg("Ha seleccionado: <strong>" + texto + "</strong>", true);
+
+      const input = document.getElementById('chat-input-field');
+      if (input) {
+        input.disabled = false;
+        input.placeholder = "Escriba aquí...";
+        input.focus();
+      }
+
+      step = 1;
+      setTimeout(function () {
+        addChatMsg("Por favor, indíquenos su <strong>Nombre y Apellidos</strong>:", false);
+      }, 300);
+    }
+
+    function chatSend() {
+      const input = document.getElementById('chat-input-field');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+
+      addChatMsg(val, true);
+      input.value = '';
+
+      if (step === 1) {
+        lead.nombre = val;
+        step = 2;
+        setTimeout(function () {
+          addChatMsg("Gracias, " + val + ". Indíquenos su <strong>teléfono de contacto</strong>:", false);
+        }, 350);
+      } else if (step === 2) {
+        lead.telefono = val;
+        step = 3;
+        setTimeout(function () {
+          addChatMsg("Anotado. ¿Cuál es su <strong>correo electrónico</strong>? (Le enviaremos ahí la confirmación):", false);
+        }, 350);
+      } else if (step === 3) {
+        lead.emailCliente = val;
+
+        if (lead.tipo === 'Cita') {
+          step = 4;
+          input.disabled = true;
+          input.placeholder = "Seleccione día y hora en el panel superior...";
+
+          setTimeout(function () {
+            addChatMsg("Por favor, elija el día y la hora que mejor le convenga:", false);
+            mostrarSelectorCita();
+          }, 350);
+        } else {
+          step = 4;
+          setTimeout(function () {
+            addChatMsg("Por último, exponga brevemente el motivo de su <strong>consulta fiscal</strong>:", false);
+          }, 350);
+        }
+      } else if (step === 4 && lead.tipo === 'Consulta Rápida') {
+        lead.detalle = val;
+        finalizarGuardado();
+      }
+    }
+
+    function mostrarSelectorCita() {
+      const box = document.getElementById('chat-body-area');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = 'selector-cita';
+      div.id = 'panel-selector-cita';
+      div.innerHTML = '<label>Día de la semana:</label>' +
+        '<select id="sel-dia">' +
+        '<option value="Lunes">Lunes</option>' +
+        '<option value="Martes">Martes</option>' +
+        '<option value="Miércoles">Miércoles</option>' +
+        '<option value="Jueves">Jueves</option>' +
+        '<option value="Viernes">Viernes</option>' +
+        '</select>' +
+        '<label>Hora disponible:</label>' +
+        '<select id="sel-hora">' +
+        '<option value="09:30">09:30 h (Mañana)</option>' +
+        '<option value="10:30">10:30 h (Mañana)</option>' +
+        '<option value="11:30">11:30 h (Mañana)</option>' +
+        '<option value="12:30">12:30 h (Mañana)</option>' +
+        '<option value="17:00">17:00 h (Tarde)</option>' +
+        '<option value="18:00">18:00 h (Tarde)</option>' +
+        '<option value="19:00">19:00 h (Tarde)</option>' +
+        '</select>' +
+        '<button class="btn-confirmar-cita" onclick="confirmarCitaSelector()">Confirmar Cita</button>';
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function confirmarCitaSelector() {
+      const selDia = document.getElementById('sel-dia');
+      const selHora = document.getElementById('sel-hora');
+      if (!selDia || !selHora) return;
+
+      const dia = selDia.value;
+      const hora = selHora.value;
+
+      lead.diaSemana = dia;
+      lead.horaCita = hora;
+
+      const panel = document.getElementById('panel-selector-cita');
+      if (panel) panel.remove();
+      addChatMsg("Día solicitado: <strong>" + dia + " a las " + hora + " h</strong>", true);
+
+      finalizarGuardado();
+    }
+
+    function enviarAvisosCita(citaData) {
+      const emailDespacho = "josenietomolina@gmail.com";
+      const emailCliente = citaData.emailCliente;
+
+      fetch("https://formsubmit.co/ajax/" + emailDespacho, {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: "📅 CONFIRMACIÓN CITA: " + citaData.nombre + " (" + citaData.diaSemana + " - " + citaData.horaCita + "h)",
+          _template: "table",
+          _captcha: "false",
+          _cc: emailCliente,
+          "Tipo de Gestión": "Cita Presencial",
+          "Cliente": citaData.nombre,
+          "Teléfono": citaData.telefono,
+          "Email del Cliente": emailCliente,
+          "Día Reservado": citaData.diaSemana,
+          "Hora Reservada": citaData.horaCita + " h",
+          "Lugar": "C/ de la Seña, 2, Entresuelo, Cartagena",
+          "Fecha de Solicitud": citaData.fecha
+        })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) { console.log("Aviso enviado correctamente:", data); })
+        .catch(function (err) { console.error("Error al enviar con FormSubmit:", err); });
+    }
+
+    function finalizarGuardado() {
+      lead.id = Date.now().toString();
+      lead.fecha = new Date().toLocaleString();
+
+      let registros = [];
+      try {
+        registros = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        registros = [];
+      }
+      registros.push(lead);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+
+      if (lead.tipo === 'Cita') {
+        enviarAvisosCita(lead);
+      }
+
+      const input = document.getElementById('chat-input-field');
+      if (input) {
+        input.disabled = true;
+        input.placeholder = "Solicitud tramitada con éxito";
+      }
+
+      setTimeout(function () {
+        addChatMsg("✓ Solicitud tramitada correctamente.", false);
+        if (lead.tipo === 'Cita') {
+          addChatMsg("Hemos enviado un resguardo de confirmación a su correo electrónico (<strong>" + escapeHtml(lead.emailCliente) + "</strong>).", false);
+
+          const mensajeWhatsApp = encodeURIComponent(
+            "📌 *RECORDATORIO DE CITA PRESENCIAL*\n\n" +
+            "Hola *" + lead.nombre + "*, confirmamos los datos de su cita en el despacho de José Nieto Molina:\n\n" +
+            "📅 *Día:* " + lead.diaSemana + "\n" +
+            "⏰ *Hora:* " + lead.horaCita + " h\n" +
+            "📍 *Lugar:* Calle de la Seña, 2, Entresuelo, Cartagena\n" +
+            "📞 *Teléfono:* 968 50 51 26\n\n" +
+            "Guarde este mensaje como justificante."
+          );
+
+          addChatMsg(
+            "<div style='margin-top:0.6rem;'>¿Desea guardar el recordatorio en su teléfono móvil?</div>" +
+            "<a href='https://wa.me/?text=" + mensajeWhatsApp + "' target='_blank' class='btn-recordatorio-wa'>" +
+            "<svg viewBox='0 0 24 24'><path d='M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.183 8.183 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z'/></svg>" +
+            "Recibir recordatorio en mi WhatsApp" +
+            "</a>",
+            false
+          );
+        } else {
+          addChatMsg("Nos pondremos en contacto con usted a la mayor brevedad.", false);
+        }
+      }, 400);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('storage', function (e) {
+      if (e.key === BLOG_KEY) {
+        cargarArticulosWeb();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      cargarArticulosWeb();
+    });
+  </script>
+</body>
+
+</html>
